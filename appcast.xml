@@ -3,12 +3,13 @@
   <channel>
     <title>Jarvis</title>
     <item>
-      <title>Jarvis 1.0</title>
-      <pubDate>Mon, 14 Dec 2026 21:37:23 GMT</pubDate>
-      <sparkle:version>202612150532</sparkle:version>
-      <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+      <title>Jarvis 1.0.1</title>
+      <description>Security hardening: verified model downloads, hardened runtime, prompt-injection guard.</description>
+      <pubDate>Mon, 14 Dec 2026 22:04:57 GMT</pubDate>
+      <sparkle:version>202612150602</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.0.dmg" length="14418753" type="application/octet-stream" sparkle:edSignature="jo7xgdGGm0J+7ELaRNUYFXdp5LJQcSP2080hUIPnBgrjjE9O7nvzfgjf7n2JGT/G3DDlsRdPZEzVHV471XlGCQ=="/>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.0.1.dmg" length="14397296" type="application/octet-stream" sparkle:edSignature="j9psy0PXUCUxZQ8An0EJn4pk76GUSveEurfgkB8HI1oD2o3S9WEmpzuFQo9PbhYfoO4GGcV/ceMnexd8Oeo8AQ=="/>
     </item>
   </channel>
 </rss>
