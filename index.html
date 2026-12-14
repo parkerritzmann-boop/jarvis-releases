@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis: use your computer at the speed of your thoughts</title>
+<meta name="description" content="Jarvis for Mac. Hold fn to dictate anywhere. Hold Option to ask Jarvis, which sees your screen, acts for you and answers out loud. Free.">
+<meta property="og:title" content="Jarvis">
+<meta property="og:description" content="Use your computer at the speed of your thoughts.">
+<meta property="og:image" content="/assets/poster.jpg">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0A0A0A}a:hover{color:#555555}
+</style>
+</head>
+<body>
+<div id="top" style="background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0A0A0A; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em">
+<img src="/assets/logo.svg" alt="" style="width: 30px; height: 30px; display: block">
+Jarvis
+</a>
+<a href="#download" style="background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500; padding: 0 20px; height: 42px; border-radius: 999px; display: inline-flex; align-items: center">Download</a>
+</header>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 100px 32px 0; text-align: center; display: flex; flex-direction: column; align-items: center">
+<img src="/assets/logo.svg" alt="Jarvis logo" style="width: 124px; height: 124px; display: block; filter: drop-shadow(0 28px 44px rgba(238,52,80,0.35))">
+<h1 style="margin: 44px 0 0; font-family: 'Inter Tight', sans-serif; font-size: clamp(64px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 700">Jarvis</h1>
+<p style="margin: 22px 0 0; font-size: clamp(20px, 2vw, 26px); color: #5C5C5C; letter-spacing: -0.01em">Use your computer at the speed of your thoughts.</p>
+<a href="/Jarvis.dmg" download onclick="setTimeout(function(){document.getElementById('download').scrollIntoView({behavior:'smooth'})},400)" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 10px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 0 32px; height: 58px; border-radius: 999px">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Download for Mac
+</a>
+<p style="margin: 14px 0 0; font-size: 13px; color: #8A8A8A">Free · Apple silicon Mac, macOS 14 or later</p>
+
+<div style="display: flex; gap: 48px; margin-top: 64px; justify-content: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 92px; height: 84px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg><span style="font-size: 16px; font-weight: 500">fn</span></div>
+<span style="font-size: 16px; font-weight: 600">Dictate</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 92px; height: 84px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; text-align: left"><span style="font-size: 22px; line-height: 1; color: #EE3450">⌥</span><span style="font-size: 16px; font-weight: 500">option</span></div>
+<span style="font-size: 16px; font-weight: 600">Ask Jarvis</span>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 0">
+<video autoplay muted src="/assets/demo.mp4" poster="/assets/poster.jpg" controls loop playsInline preload="metadata" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; background: #F2F3F5; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 40px 80px -40px rgba(20,24,40,0.35)"></video>
+</section>
+
+<section id="download" style="max-width: 980px; margin: 0 auto; padding: 128px 32px 0">
+<h2 style="margin: 0; text-align: center; font-family: 'Inter Tight', sans-serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700">Up and running in five steps.</h2>
+<div style="margin-top: 56px; display: flex; flex-direction: column">
+
+<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
+<div style="flex: 1 1 300px; min-width: 0">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #EE3450; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">1</span>
+<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Install</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Open Jarvis.dmg from your Downloads, then drag Jarvis into Applications.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 44px)">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="/assets/logo.svg" alt="" style="width: clamp(64px, 18vw, 84px); height: clamp(64px, 18vw, 84px); display: block; filter: drop-shadow(0 10px 18px rgba(238,52,80,0.3))"><span style="font-size: 14px; font-weight: 500">Jarvis</span></div>
+<svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" style="width: clamp(30px, 9vw, 64px); height: auto"><path d="M2 10h56M50 3l8 7-8 7" fill="none" stroke="#9A9A9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div style="position: relative; width: clamp(70px, 20vw, 92px); height: clamp(64px, 18vw, 84px)"><div style="position: absolute; left: 6px; top: 8px; width: 38px; height: 16px; border-radius: 6px 6px 0 0; background: #5AA7F2"></div><div style="position: absolute; left: 0; right: 0; top: 18px; bottom: 0; border-radius: 10px; background: #6DB6F7; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.06)"></div></div><span style="font-size: 14px; font-weight: 500">Applications</span></div>
+</div>
+</div>
+
+<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
+<div style="flex: 1 1 300px; min-width: 0">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #EE3450; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">2</span>
+<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Open it</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Open Jarvis from Applications. If your Mac blocks it, go to System Settings, Privacy &amp; Security, and click Open Anyway.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+<div style="width: 300px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 32px -16px rgba(0,0,0,0.25); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><img src="/assets/logo.svg" alt="" style="width: 36px; height: 36px; display: block"><div><div style="font-size: 14px; font-weight: 600">Jarvis</div><div style="font-size: 12px; color: #8A8A8A">Privacy &amp; Security</div></div></div>
+<div style="display: flex; justify-content: flex-end"><span style="background: #0A84FF; color: #FFFFFF; font-size: 13px; font-weight: 600; border-radius: 7px; padding: 7px 14px">Open Anyway</span></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
+<div style="flex: 1 1 300px; min-width: 0">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #EE3450; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">3</span>
+<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Allow access</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Turn these on when your Mac asks, so Jarvis can hear you, type and click, and see your screen.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
+<div style="width: 300px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 32px -16px rgba(0,0,0,0.25); padding: 6px 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500; border-bottom: 1px solid #F0F0F0">Microphone<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500; border-bottom: 1px solid #F0F0F0">Accessibility<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500">Screen Recording<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
+<div style="flex: 1 1 300px; min-width: 0">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #EE3450; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">4</span>
+<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Pick its brain</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Sign in with the AI account you already have.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: nowrap; padding: 0 12px; box-sizing: border-box">
+<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #EE3450; border-radius: 14px; box-shadow: 0 0 0 4px rgba(238,52,80,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><img src="/assets/claude.svg" alt="" style="width: 30px; height: 30px; display: block"><img src="/assets/claude-word.svg" alt="Claude" style="height: 17px; width: auto; display: block"></div>
+<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E6E6E6; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><img src="/assets/openai.svg" alt="" style="width: 30px; height: 30px; display: block"><img src="/assets/openai-word.svg" alt="OpenAI" style="height: 17px; width: auto; display: block"></div>
+<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E6E6E6; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><img src="/assets/gemini.svg" alt="" style="width: 30px; height: 30px; display: block"><img src="/assets/gemini-word.svg" alt="Gemini" style="height: 17px; width: auto; display: block"></div>
+</div>
+</div>
+
+<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE; border-bottom: 1px solid #EEEEEE">
+<div style="flex: 1 1 300px; min-width: 0">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #EE3450; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">5</span>
+<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Talk</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Hold fn to dictate. Hold ⌥ to ask Jarvis anything.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: 36px">
+<div style="width: 96px; height: 88px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg><span style="font-size: 16px; font-weight: 500">fn</span></div>
+<div style="width: 96px; height: 88px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px"><span style="font-size: 22px; line-height: 1; color: #EE3450">⌥</span><span style="font-size: 16px; font-weight: 500">option</span></div>
+</div>
+</div>
+
+</div>
+<div style="margin-top: 48px; text-align: center"><a href="/Jarvis.dmg" download style="display: inline-flex; align-items: center; gap: 10px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 0 32px; height: 58px; border-radius: 999px">Download for Mac</a></div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; text-align: center">
+<p style="margin: 0; font-size: 15px; color: #8A8A8A">Works with</p>
+<div style="margin-top: 32px; display: flex; gap: 64px; row-gap: 32px; justify-content: center; align-items: center; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/claude.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/claude-word.svg" alt="Claude" style="height: 26px; width: auto; display: block"></div>
+<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/openai.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/openai-word.svg" alt="OpenAI" style="height: 26px; width: auto; display: block"></div>
+<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/gemini.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/gemini-word.svg" alt="Gemini" style="height: 26px; width: auto; display: block"></div>
+</div>
+</section>
+
+<footer style="max-width: 1120px; margin: 0 auto; padding: 120px 32px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #8A8A8A">
+<span>© 2026 Jarvis</span>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/parkerritzmann-boop/jarvis-releases" style="color: #8A8A8A; text-decoration: none">GitHub</a>
+</div>
+</footer>
+</div>
+</body>
+</html>
