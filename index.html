@@ -51,6 +51,10 @@ h1,h2,h3,p{margin:0}
 
 /* 2. Video */
 .demo{padding-top:96px}
+.demo .frame{position:relative}
+.snd{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .15s ease-out,transform .15s ease-out}
+.snd:hover{background:#000;transform:scale(1.04)}.snd:focus-visible{outline:2px solid #000;outline-offset:3px}
+.snd svg{width:20px;height:20px}
 .demo video{width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#F5F5F7;box-shadow:0 0 0 1px rgba(0,0,0,0.05),0 32px 64px -32px rgba(0,0,0,0.28);cursor:pointer}
 
 /* 3. Features */
@@ -121,7 +125,10 @@ h1,h2,h3,p{margin:0}
 
 <main>
   <section class="wrap demo" aria-label="Demo video">
+    <div class="frame">
     <video autoplay muted playsinline loop preload="metadata" src="/assets/demo.mp4?v=4" poster="/assets/poster.jpg?v=4" width="1920" height="1080" tabindex="0" aria-label="Demo of Jarvis: dictating with fn, asking Jarvis about the screen, and notes from a call. Click to pause or play."></video>
+    <button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+    </div>
   </section>
 
   <section class="wrap" aria-label="Features">
@@ -174,6 +181,11 @@ h1,h2,h3,p{margin:0}
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
   function toggle(){if(v.paused){v.play();}else{v.pause();}}
   v.addEventListener('click',toggle);
+  var b=document.querySelector('.snd');
+  var on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
+  function paint(){b.innerHTML=v.muted?off:on;b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');b.setAttribute('aria-pressed',String(!v.muted));}
+  if(b){paint();b.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;if(!v.muted){v.volume=1;if(v.paused)v.play();}paint();});}
   v.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
 })();
 </script>
