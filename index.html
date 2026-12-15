@@ -3,206 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jarvis: use your computer at the speed of your thoughts</title>
-<meta name="description" content="Jarvis for Mac. Hold fn to dictate anywhere. Hold right Option to ask Jarvis, which sees your screen, clicks and types for you, and answers out loud. It also takes notes when a call starts and keeps only the text. Free.">
+<title>Jarvis: talk to your Mac</title>
+<meta name="description" content="Jarvis is a free menu-bar voice assistant for Mac. Hold fn to dictate anywhere, hold right Option to ask Jarvis about your screen, and get notes from your calls. Works with Claude, OpenAI, Gemini or any model with an API key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jarvis-ai-psi-inky.vercel.app/">
 <meta property="og:title" content="Jarvis">
-<meta property="og:description" content="Use your computer at the speed of your thoughts.">
+<meta property="og:description" content="Talk to your Mac. Dictate anywhere, ask about your screen, and get notes from your calls. Free for Apple silicon Macs.">
 <meta property="og:image" content="https://jarvis-ai-psi-inky.vercel.app/assets/poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Inter';src:url('/assets/fonts/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Inter Tight';src:url('/assets/fonts/inter-tight.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-body{margin:0;background:#FFFFFF}
-a{color:#0A0A0A}a:hover{color:#555555}
-a:focus-visible,video:focus-visible{outline:2px solid #0A0A0A;outline-offset:4px}
-a[style*="background: #0A0A0A"]:hover{background:#333333 !important}
+
+:root{
+  --ink:#1D1D1F;
+  --accent:#0A0A0A;
+  --muted:#6E6E73;
+  --line:#E8E8ED;
+  --cap:#D2D2D7;
+  --gap:120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,svg,video{display:block}
+a{color:inherit}
+a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding-left:32px;padding-right:32px}
+
+/* 1. Hero */
+.hero{padding-top:var(--gap);text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-logo{width:96px;height:96px}
+.hero h1{margin-top:32px;font-family:'Inter Tight','Inter',sans-serif;font-weight:700;font-size:clamp(64px,10vw,112px);line-height:1;letter-spacing:-0.05em;color:var(--accent)}
+.tagline{margin-top:16px;font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-0.015em;color:var(--muted)}
+.download{margin-top:40px;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px;border-radius:999px;background:var(--accent);color:#FFFFFF;font-size:17px;font-weight:600;text-decoration:none;transition:background-color .15s ease}
+.download:hover{background:#333336}
+.download:active{background:#000000}
+.download svg{width:16px;height:16px}
+.meta{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* 2. Video */
+.demo{padding-top:96px}
+.demo video{width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#F5F5F7;box-shadow:0 0 0 1px rgba(0,0,0,0.05),0 32px 64px -32px rgba(0,0,0,0.28);cursor:pointer}
+
+/* 3. Features */
+.features{margin:0;padding:var(--gap) 0 0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.feature{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cap{width:64px;height:64px;border-radius:16px;border:1px solid var(--cap);border-bottom-width:4px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;color:var(--accent)}
+.cap-opt{font-size:26px}
+.cap svg{width:28px;height:28px}
+.feature h3{margin-top:24px;font-family:'Inter Tight','Inter',sans-serif;font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.2;color:var(--accent)}
+.feature p{margin-top:8px;max-width:320px;color:var(--muted);text-wrap:pretty}
+.feature .fine{margin-top:16px;font-size:14px;line-height:1.4}
+
+/* 4. Works with */
+.models{padding-top:var(--gap);text-align:center}
+.label{font-size:14px;color:var(--muted)}
+.logos{margin:32px 0 0;padding:0;list-style:none;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px 56px}
+.logos li{display:flex;align-items:center;gap:8px}
+.logos .mark{width:32px;height:32px}
+.logos .word{height:24px;width:auto}
+.models .label + .logos + .label{margin-top:32px}
+
+/* 5. Install note */
+.note{padding-top:96px;text-align:center}
+.note p{max-width:640px;margin:0 auto;font-size:17px;color:var(--muted);text-wrap:balance}
+
+/* 6. Footer */
+.footer{margin-top:var(--gap);padding-top:32px;padding-bottom:40px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  :root{--gap:96px}
+  .features{grid-template-columns:minmax(0,1fr);gap:64px;max-width:400px;margin:0 auto}
+}
+@media (max-width:600px){
+  :root{--gap:80px}
+  body{font-size:16px}
+  .wrap{padding-left:24px;padding-right:24px}
+  .hero{padding-top:80px}
+  .hero-logo{width:88px;height:88px}
+  .demo{padding-top:64px}
+  .demo video{border-radius:16px}
+  .note{padding-top:80px}
+  .note p{font-size:16px}
+  .logos{margin-top:24px;gap:16px 20px}
+  .logos li{gap:6px}
+  .logos .mark{width:20px;height:20px}
+  .logos .word{height:15px}
+  .models .label + .logos + .label{margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .download{transition:none}
+}
 </style>
 </head>
 <body>
-<div id="top" style="background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; text-align: center; display: flex; flex-direction: column; align-items: center">
-<img src="/assets/logo.svg" alt="Jarvis logo" style="width: 124px; height: 124px; display: block; filter: drop-shadow(0 28px 44px rgba(0,0,0,0.35))">
-<h1 style="margin: 44px 0 0; font-family: 'Inter Tight', sans-serif; font-size: clamp(64px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 700">Jarvis</h1>
-<p style="margin: 22px 0 0; font-size: clamp(20px, 2vw, 26px); color: #5C5C5C; letter-spacing: -0.01em">Use your computer at the speed of your thoughts.</p>
-<a href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg" onclick="setTimeout(function(){document.getElementById('download').scrollIntoView({behavior:'smooth'})},400)" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 10px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 0 32px; height: 58px; border-radius: 999px">
-<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-Download for Mac
-</a>
-<p style="margin: 14px 0 0; font-size: 13px; color: #6E6E6E">Free · Apple silicon Mac, macOS 14 or later</p>
+<header class="wrap hero">
+  <img class="hero-logo" src="/assets/logo.svg" alt="Jarvis logo" width="96" height="96">
+  <h1>Jarvis</h1>
+  <p class="tagline">Talk to your Mac.</p>
+  <a class="download" href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Download for Mac
+  </a>
+  <p class="meta">Free · Apple silicon · macOS 14 or later</p>
+</header>
 
-<div style="display: flex; gap: 48px; margin-top: 64px; justify-content: center">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
-<div style="width: 92px; height: 84px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg><span style="font-size: 16px; font-weight: 500">fn</span></div>
-<span style="font-size: 16px; font-weight: 600">Dictate</span>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
-<div style="width: 92px; height: 84px; box-sizing: border-box; border-radius: 16px; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; text-align: left"><span style="font-size: 22px; line-height: 1; color: #0A0A0A">⌥</span><span style="font-size: 16px; font-weight: 500">option</span></div>
-<span style="font-size: 16px; font-weight: 600">Ask Jarvis</span>
-</div>
-</div>
-</section>
+<main>
+  <section class="wrap demo" aria-label="Demo video">
+    <video autoplay muted playsinline loop preload="metadata" src="/assets/demo.mp4?v=4" poster="/assets/poster.jpg?v=4" width="1920" height="1080" tabindex="0" aria-label="Demo of Jarvis: dictating with fn, asking Jarvis about the screen, and notes from a call. Click to pause or play."></video>
+  </section>
 
-<section style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 0">
-<video autoplay muted playsinline loop controls preload="metadata" src="/assets/demo.mp4?v=3" poster="/assets/poster.jpg?v=3" width="1920" height="1080" aria-label="Demo: dictating with fn, asking Jarvis to do things on the Mac, notes from a call, and memory" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #F2F3F5; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 40px 80px -40px rgba(0,0,0,0.35)"></video>
-</section>
+  <section class="wrap" aria-label="Features">
+    <ul class="features">
+      <li class="feature">
+        <span class="cap" aria-hidden="true">fn</span>
+        <h3>Dictate</h3>
+        <p>Hold fn and talk. Your words appear wherever you type.</p>
+      </li>
+      <li class="feature">
+        <span class="cap cap-opt" aria-hidden="true">⌥</span>
+        <h3>Ask Jarvis</h3>
+        <p>Hold right Option and ask. Jarvis sees your screen, answers, and can do it for you.</p>
+      </li>
+      <li class="feature">
+        <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span>
+        <h3>Meeting notes</h3>
+        <p>Notes start on their own when a call does. Text only, audio is never saved.</p>
+        <p class="fine">Tell people on the call you're taking notes.</p>
+      </li>
+    </ul>
+  </section>
 
-<section id="meetings" style="max-width: 980px; margin: 0 auto; padding: 128px 32px 0">
-<h2 style="margin: 0; text-align: center; font-family: 'Inter Tight', sans-serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700">Notes on every call.</h2>
-<p style="margin: 20px auto 0; max-width: 680px; text-align: center; font-size: 17px; line-height: 1.55; color: #5C5C5C">Jarvis notices when a call starts in Zoom, Google Meet, Teams, FaceTime, WeChat and others, and takes notes until it ends. You get a transcript, a summary, decisions and action items in the Jarvis window.</p>
+  <section class="wrap models" aria-label="Supported AI models">
+    <p class="label">Works with any AI</p>
+    <ul class="logos">
+      <li><img class="mark" src="/assets/claude.svg" alt="" width="32" height="32"><img class="word" src="/assets/claude-word.svg" alt="Claude" width="97" height="24"></li>
+      <li><img class="mark" src="/assets/openai.svg" alt="" width="32" height="32"><img class="word" src="/assets/openai-word.svg" alt="OpenAI" width="86" height="24"></li>
+      <li><img class="mark" src="/assets/gemini.svg" alt="" width="32" height="32"><img class="word" src="/assets/gemini-word.svg" alt="Gemini" width="98" height="24"></li>
+    </ul>
+    <p class="label">or any model with an API key</p>
+  </section>
 
-<div style="margin-top: 56px; border-radius: 18px; background: #F4F5F7; padding: clamp(14px, 4vw, 44px); box-sizing: border-box">
-<div style="max-width: 780px; margin: 0 auto; background: #FFFFFF; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 32px -16px rgba(0,0,0,0.25); padding: clamp(18px, 3vw, 28px); box-sizing: border-box; text-align: left">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; row-gap: 10px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid #F0F0F0">
-<div style="min-width: 0">
-<div style="font-size: 12px; font-weight: 500; color: #6E6E6E">Meetings</div>
-<div style="margin-top: 4px; font-family: 'Inter Tight', sans-serif; font-size: 22px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700">Weekly product sync</div>
-</div>
-<span style="font-size: 12px; font-weight: 500; color: #5C5C5C; background: #F4F5F7; border-radius: 999px; padding: 6px 12px; white-space: nowrap">Zoom · 32 min · 2 people</span>
-</div>
-<div style="display: flex; gap: 36px; row-gap: 24px; flex-wrap: wrap; padding-top: 20px">
-<div style="flex: 1 1 300px; min-width: 0">
-<div style="font-size: 12px; font-weight: 600; color: #6E6E6E">Summary</div>
-<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #0A0A0A">The team agreed to ship the new onboarding on Friday. Pricing stays the same until the survey results are in.</p>
-<div style="margin-top: 22px; font-size: 12px; font-weight: 600; color: #6E6E6E">Action items</div>
-<div style="margin-top: 4px; display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F0F0F0"><span style="flex: 0 0 auto; width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; background: #0A0A0A; display: inline-flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.2 7.4 8 3" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.4; color: #6E6E6E">Send the survey to beta users</span><span style="flex: 0 0 auto; font-size: 12px; font-weight: 500; color: #5C5C5C; background: #F4F5F7; border-radius: 999px; padding: 4px 10px">Maya</span></div>
-<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F0F0F0"><span style="flex: 0 0 auto; width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #C4C4C4"></span><span style="flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.4; color: #0A0A0A">Fix the sign-in bug before Friday</span><span style="flex: 0 0 auto; font-size: 12px; font-weight: 500; color: #5C5C5C; background: #F4F5F7; border-radius: 999px; padding: 4px 10px">You</span></div>
-<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0"><span style="flex: 0 0 auto; width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid #C4C4C4"></span><span style="flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 1.4; color: #0A0A0A">Write the release note</span><span style="flex: 0 0 auto; font-size: 12px; font-weight: 500; color: #5C5C5C; background: #F4F5F7; border-radius: 999px; padding: 4px 10px">You</span></div>
-</div>
-</div>
-<div style="flex: 1 1 260px; min-width: 0">
-<div style="font-size: 12px; font-weight: 600; color: #6E6E6E">Transcript</div>
-<div style="margin-top: 10px; display: flex; flex-direction: column; gap: 14px">
-<div><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Maya</span><span style="font-size: 12px; color: #6E6E6E">10:04</span></div><div style="margin-top: 2px; font-size: 14px; line-height: 1.5; color: #5C5C5C">Are we still on for Friday?</div></div>
-<div><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">You</span><span style="font-size: 12px; color: #6E6E6E">10:04</span></div><div style="margin-top: 2px; font-size: 14px; line-height: 1.5; color: #5C5C5C">Yes, once the sign-in bug is fixed. I will have it done by Thursday.</div></div>
-<div><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 600">Maya</span><span style="font-size: 12px; color: #6E6E6E">10:06</span></div><div style="margin-top: 2px; font-size: 14px; line-height: 1.5; color: #5C5C5C">Good. The survey went to beta users this morning.</div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
+  <section class="wrap note" aria-label="Install note">
+    <p>First open: if your Mac blocks Jarvis, go to System Settings &gt; Privacy &amp; Security and click Open Anyway.</p>
+  </section>
+</main>
 
-<div style="margin-top: 48px; display: flex; gap: 40px; row-gap: 32px; flex-wrap: wrap">
-<div style="flex: 1 1 240px; min-width: 0">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><rect x="2.5" y="6" width="13" height="12" rx="3"></rect><path d="M15.5 10.5 21.5 7.5v9l-6-3"></path></svg>
-<h3 style="margin: 14px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; letter-spacing: -0.03em; font-weight: 700">Starts on its own</h3>
-<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #5C5C5C">Notes start when a call starts and stop when it ends. You can turn this off.</p>
-</div>
-<div style="flex: 1 1 240px; min-width: 0">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
-<h3 style="margin: 14px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; letter-spacing: -0.03em; font-weight: 700">Text only</h3>
-<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #5C5C5C">Speech becomes text on your Mac and the audio is never saved. The transcript goes to the AI you connected, to write the summary.</p>
-</div>
-<div style="flex: 1 1 240px; min-width: 0">
-<div aria-hidden="true" style="height: 24px; display: flex; align-items: center"><span style="width: 38px; height: 22px; border-radius: 11px; background: #D4D4D8; position: relative"><span style="position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
-<h3 style="margin: 14px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 22px; letter-spacing: -0.03em; font-weight: 700">Ambient switch</h3>
-<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #5C5C5C">For lectures and in-person talks. Turn it on and Jarvis takes notes on what it hears until you turn it off.</p>
-</div>
-</div>
-<div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #EEEEEE; font-size: 15px; line-height: 1.55; color: #5C5C5C">
-<p style="margin: 0">Tell people on a call that you are taking notes, since recording-consent laws vary by place.</p>
-<p style="margin: 8px 0 0">Notes can also be shared with other AI apps over MCP, such as the Claude app or Cursor. Nothing is shared until you connect one.</p>
-</div>
-</section>
-
-<section id="download" style="max-width: 980px; margin: 0 auto; padding: 128px 32px 0">
-<h2 style="margin: 0; text-align: center; font-family: 'Inter Tight', sans-serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700">Up and running in five steps.</h2>
-<div style="margin-top: 56px; display: flex; flex-direction: column">
-
-<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
-<div style="flex: 1 1 300px; min-width: 0">
-<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">1</span>
-<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Install</h3>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Open Jarvis.dmg from your Downloads, then drag Jarvis into Applications.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 44px)">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="/assets/logo.svg" alt="" style="width: clamp(64px, 18vw, 84px); height: clamp(64px, 18vw, 84px); display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.3))"><span style="font-size: 14px; font-weight: 500">Jarvis</span></div>
-<svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" style="width: clamp(30px, 9vw, 64px); height: auto"><path d="M2 10h56M50 3l8 7-8 7" fill="none" stroke="#9A9A9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><div style="position: relative; width: clamp(70px, 20vw, 92px); height: clamp(64px, 18vw, 84px)"><div style="position: absolute; left: 6px; top: 8px; width: 38px; height: 16px; border-radius: 6px 6px 0 0; background: #5AA7F2"></div><div style="position: absolute; left: 0; right: 0; top: 18px; bottom: 0; border-radius: 10px; background: #6DB6F7; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.06)"></div></div><span style="font-size: 14px; font-weight: 500">Applications</span></div>
-</div>
-</div>
-
-<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
-<div style="flex: 1 1 300px; min-width: 0">
-<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">2</span>
-<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Open it</h3>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Jarvis is not notarized by Apple yet, so the first time it opens your Mac will block it. Click Done, then go to System Settings &gt; Privacy &amp; Security, scroll down and click Open Anyway.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
-<div style="width: 300px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 32px -16px rgba(0,0,0,0.25); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; gap: 12px"><img src="/assets/logo.svg" alt="" style="width: 36px; height: 36px; display: block"><div><div style="font-size: 14px; font-weight: 600">Jarvis</div><div style="font-size: 12px; color: #6E6E6E">Privacy &amp; Security</div></div></div>
-<div style="display: flex; justify-content: flex-end"><span style="background: #0A84FF; color: #FFFFFF; font-size: 13px; font-weight: 600; border-radius: 7px; padding: 7px 14px">Open Anyway</span></div>
-</div>
-</div>
-</div>
-
-<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
-<div style="flex: 1 1 300px; min-width: 0">
-<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">3</span>
-<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Allow access</h3>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Allow the microphone, accessibility, screen recording and speech recognition when your Mac asks, so Jarvis can hear you, type and click, and see your screen.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center">
-<div style="width: 300px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 16px 32px -16px rgba(0,0,0,0.25); padding: 6px 18px">
-<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500; border-bottom: 1px solid #F0F0F0">Microphone<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
-<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500; border-bottom: 1px solid #F0F0F0">Accessibility<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
-<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 14px; font-weight: 500">Screen Recording<span style="width: 38px; height: 22px; border-radius: 11px; background: #34C759; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></div>
-</div>
-</div>
-</div>
-
-<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE">
-<div style="flex: 1 1 300px; min-width: 0">
-<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">4</span>
-<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Pick its brain</h3>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Use any AI you like: sign in with your Claude or ChatGPT account, or paste an API key for Gemini, DeepSeek, GLM and others.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: nowrap; padding: 0 12px; box-sizing: border-box">
-<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #0A0A0A; border-radius: 14px; box-shadow: 0 0 0 4px rgba(0,0,0,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><img src="/assets/claude.svg" alt="" style="width: 30px; height: 30px; display: block"><img src="/assets/claude-word.svg" alt="Claude" style="height: 17px; width: auto; display: block"></div>
-<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E6E6E6; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><img src="/assets/openai.svg" alt="" style="width: 30px; height: 30px; display: block"><img src="/assets/openai-word.svg" alt="OpenAI" style="height: 17px; width: auto; display: block"></div>
-<div style="width: clamp(86px, 25vw, 112px); height: 104px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E6E6E6; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8-8M16 7l2 2M14 9l2 2"></path></svg><span style="font-size: 15px; font-weight: 600; line-height: 17px">API key</span></div>
-</div>
-</div>
-
-<div style="display: flex; gap: 48px; row-gap: 24px; align-items: center; flex-wrap: wrap; padding: 36px 0; border-top: 1px solid #EEEEEE; border-bottom: 1px solid #EEEEEE">
-<div style="flex: 1 1 300px; min-width: 0">
-<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; align-items: center; justify-content: center">5</span>
-<h3 style="margin: 16px 0 0; font-family: 'Inter Tight', sans-serif; font-size: 28px; letter-spacing: -0.03em; font-weight: 700">Talk</h3>
-<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: #5C5C5C">Hold fn to dictate, or double-tap it to keep going hands-free. Hold the right ⌥ key to ask Jarvis.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; height: 210px; border-radius: 18px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; gap: 36px">
-<div style="width: 96px; height: 88px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"></path></svg><span style="font-size: 16px; font-weight: 500">fn</span></div>
-<div style="width: 96px; height: 88px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #DADADA; border-bottom-width: 7px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px"><span style="font-size: 22px; line-height: 1; color: #0A0A0A">⌥</span><span style="font-size: 16px; font-weight: 500">option</span></div>
-</div>
-</div>
-
-</div>
-<div style="margin-top: 48px; text-align: center"><a href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg" style="display: inline-flex; align-items: center; gap: 10px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 0 32px; height: 58px; border-radius: 999px">Download for Mac</a></div>
-</section>
-
-<section style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 0; text-align: center">
-<p style="margin: 0; font-size: 15px; color: #6E6E6E">Works with</p>
-<div style="margin-top: 32px; display: flex; gap: 64px; row-gap: 32px; justify-content: center; align-items: center; flex-wrap: wrap">
-<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/claude.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/claude-word.svg" alt="Claude" style="height: 26px; width: auto; display: block"></div>
-<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/openai.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/openai-word.svg" alt="OpenAI" style="height: 26px; width: auto; display: block"></div>
-<div style="display: flex; align-items: center; gap: 10px"><img src="/assets/gemini.svg" alt="" style="height: 36px; width: 36px; display: block"><img src="/assets/gemini-word.svg" alt="Gemini" style="height: 26px; width: auto; display: block"></div>
-</div>
-<p style="margin: 28px 0 0; font-size: 15px; color: #6E6E6E">and DeepSeek, GLM and models that run on your Mac. Bring whichever AI you like.</p>
-</section>
-
-<footer style="max-width: 1120px; margin: 0 auto; padding: 120px 32px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #6E6E6E">
-<span>© 2026 Jarvis</span>
-<div style="display: flex; gap: 24px">
-<a href="https://github.com/parkerritzmann-boop/jarvis-releases" style="color: #6E6E6E; text-decoration: none">GitHub</a>
-</div>
+<footer class="wrap">
+  <div class="footer">
+    <span>© 2026 Jarvis</span>
+    <a href="https://github.com/parkerritzmann-boop/jarvis-releases">GitHub</a>
+  </div>
 </footer>
-</div>
+
+<script>
+(function(){
+  var v=document.querySelector('.demo video');
+  if(!v)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+  function toggle(){if(v.paused){v.play();}else{v.pause();}}
+  v.addEventListener('click',toggle);
+  v.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
+})();
+</script>
 </body>
 </html>
