@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.4</title>
+      <description>The natural voice stays on in Low Power Mode. The pill sits at the bottom of the screen. Memory learns from your conversations and shows you when it does.</description>
+      <pubDate>Tue, 15 Dec 2026 09:12:22 GMT</pubDate>
+      <sparkle:version>202612151710</sparkle:version>
+      <sparkle:shortVersionString>1.1.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.4.dmg" length="14611419" type="application/octet-stream" sparkle:edSignature="dw9USJv0MSMwj7o4lVgPIYsmTJjP0joG8kBob0CIvCu6C3MFN6+zD/oEOIkhJYGALhLsTpOjbRb7LWo8A+c3Dg=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.3</title>
       <description>Hey Jarvis: talk without the keyboard. The new black pill at the notch. A simpler window: Home, Meetings, Memory, Settings. Jarvis does things directly: calendar, reminders, texts, email, FaceTime, opening apps. Long tasks run in the background. Notes start on FaceTime and muted calls. Shows how much of your plan is left.</description>
       <pubDate>Tue, 15 Dec 2026 08:47:04 GMT</pubDate>
