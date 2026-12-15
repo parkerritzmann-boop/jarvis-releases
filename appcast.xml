@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.3</title>
+      <description>Hey Jarvis: talk without the keyboard. The new black pill at the notch. A simpler window: Home, Meetings, Memory, Settings. Jarvis does things directly: calendar, reminders, texts, email, FaceTime, opening apps. Long tasks run in the background. Notes start on FaceTime and muted calls. Shows how much of your plan is left.</description>
+      <pubDate>Tue, 15 Dec 2026 08:47:04 GMT</pubDate>
+      <sparkle:version>202612151645</sparkle:version>
+      <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.3.dmg" length="14611490" type="application/octet-stream" sparkle:edSignature="f4XB6Evx4iCngbIvMV9ZEsaAYtenGzTpB4b72lMsHfSxwR6aexkGS0D7AqXiKgfNT1+f8BKoT+SZA8lQH/G7Cg=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.2</title>
       <description>Your agents: hand tasks to Instinct, Muse or any agent you text. Faster replies and more natural conversation. Meeting notes, speaker separation and memory from 1.1.0.</description>
       <pubDate>Tue, 15 Dec 2026 06:10:59 GMT</pubDate>
