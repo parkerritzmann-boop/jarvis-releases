@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://jarvis-ai-psi-inky.vercel.app/">
 <meta property="og:title" content="Jarvis">
 <meta property="og:description" content="Talk to your Mac. Dictate anywhere, ask about your screen, and get notes from your calls. Free for Apple silicon Macs.">
-<meta property="og:image" content="https://jarvis-ai-psi-inky.vercel.app/assets/poster.jpg?v=5">
+<meta property="og:image" content="https://jarvis-ai-psi-inky.vercel.app/assets/poster.jpg?v=7">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
@@ -100,9 +100,6 @@ ol,ul{padding:0;list-style:none}
 .key svg{width:14px;height:14px}
 .frame{position:relative;margin:40px auto 0;max-width:1080px}
 .frame video{width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#2a2a2a;cursor:pointer}
-.snd{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:9999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,235,.62);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:transform .2s var(--ease),background-color .2s var(--ease)}
-.snd:hover{background:rgba(255,255,235,.85);transform:scale(1.04)}
-.snd svg{width:20px;height:20px}
 .demo .caption{margin-top:16px;text-align:center}
 
 /* Section heads on cream */
@@ -177,7 +174,6 @@ ol,ul{padding:0;list-style:none}
   .foot{margin:96px 12px 12px}
   .card{padding:28px}
   .frame video{border-radius:24px}
-  .snd{right:16px;bottom:16px}
 }
 @media (min-width:768px){
   .nav-links{display:flex}
@@ -266,10 +262,9 @@ ol,ul{padding:0;list-style:none}
         <p class="lead">Say “Hey Jarvis” or hold right <span class="key" style="vertical-align:2px;height:28px;min-width:32px;padding:0 7px"><svg aria-label="Option"><use href="#opt"/></svg></span>, and it clicks, types and sends for you.</p>
       </div>
       <div class="frame">
-        <video autoplay muted playsinline loop preload="metadata" src="/assets/demo.mp4?v=5" poster="/assets/poster.jpg?v=5" width="1920" height="1080" tabindex="0" aria-label="Demo of Jarvis: opening X in Chrome by voice, emailing Divya with a confirmation before sending, dictating with fn, and notes from a call. Click to pause or play."></video>
-        <button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"></button>
+        <video autoplay muted playsinline loop preload="metadata" src="/assets/demo.mp4?v=7" poster="/assets/poster.jpg?v=7" width="1920" height="1080" tabindex="0" aria-label="Demo of Jarvis: opening X in Chrome by voice, emailing Sam with a confirmation before sending, dictating a reply with fn, and notes from a call. Click to pause or play."></video>
       </div>
-      <p class="meta caption">32 seconds, in real time. Tap the speaker for sound.</p>
+      <p class="meta caption">32 seconds, in real time.</p>
     </div>
   </section>
 
@@ -416,11 +411,6 @@ ol,ul{padding:0;list-style:none}
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
   function toggle(){if(v.paused){v.play();}else{v.pause();}}
   v.addEventListener('click',toggle);
-  var b=document.querySelector('.snd');
-  var on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-  var off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
-  function paint(){b.innerHTML=v.muted?off:on;b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');b.setAttribute('aria-pressed',String(!v.muted));}
-  if(b){paint();b.addEventListener('click',function(e){e.stopPropagation();v.muted=!v.muted;if(!v.muted){v.volume=1;if(v.paused)v.play();}paint();});}
   v.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
 })();
 </script>
