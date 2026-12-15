@@ -4,6 +4,15 @@
     <title>Jarvis</title>
     <item>
       <title>Jarvis 1.1.4</title>
+      <description>Now signed and notarized by Apple: Jarvis opens with a normal double-click, no Open Anyway step. After updating, allow Microphone, Accessibility and Screen Recording once more.</description>
+      <pubDate>Tue, 15 Dec 2026 10:27:00 GMT</pubDate>
+      <sparkle:version>202612151749</sparkle:version>
+      <sparkle:shortVersionString>1.1.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.4-notarized.dmg" length="14645613" type="application/octet-stream" sparkle:edSignature="KZsYXpV5WQcXwSSbCWxf4LvbDfHx0oCPgG3d3GqmApi0G7A7PAF8XbbC+d6HdYmStPhYhmlhBeGchgX5ku9HAw=="/>
+    </item>
+    <item>
+      <title>Jarvis 1.1.4</title>
       <description>The natural voice stays on in Low Power Mode. The pill sits at the bottom of the screen. Memory learns from your conversations and shows you when it does.</description>
       <pubDate>Tue, 15 Dec 2026 09:12:22 GMT</pubDate>
       <sparkle:version>202612151710</sparkle:version>
