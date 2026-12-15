@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.5</title>
+      <description>A new look: cream and ink, new type, glass. Say "stop" to cut Jarvis off. Simple commands (apps, reminders, timers, music, weather) happen instantly. Jarvis notices when you've finished talking, answers more briefly and keeps one voice. Notes are ready seconds after a call. fn works on every Mac, with right Command or Control for other keyboards. A three-step setup for new users.</description>
+      <pubDate>Tue, 15 Dec 2026 12:32:00 GMT</pubDate>
+      <sparkle:version>202612152027</sparkle:version>
+      <sparkle:shortVersionString>1.1.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.5.dmg" length="13334699" type="application/octet-stream" sparkle:edSignature="KdmZZgV/UAqFWmXU0GX8apcM7xrsooubKfVGOcgnQYZi5d0NO0jBavIB828H7MsC/N3ja8MpANWOdJTkVVtmDg=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.4</title>
       <description>Now signed and notarized by Apple: Jarvis opens with a normal double-click, no Open Anyway step. After updating, allow Microphone, Accessibility and Screen Recording once more.</description>
       <pubDate>Tue, 15 Dec 2026 10:27:00 GMT</pubDate>
