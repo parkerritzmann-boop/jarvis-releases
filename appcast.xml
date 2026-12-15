@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.8</title>
+      <description>Connecting Claude is dependable: the sign-in page always opens, a stalled download retries on its own, and nothing says "install". Jarvis's live dot is now the app's lavender.</description>
+      <pubDate>Tue, 15 Dec 2026 16:25:00 GMT</pubDate>
+      <sparkle:version>202612160021</sparkle:version>
+      <sparkle:shortVersionString>1.1.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.8.dmg" length="13565799" type="application/octet-stream" sparkle:edSignature="hjWYStt7c/9kt41LJwDo7LCIcP2U7ZLCJtmOah/wUxbS2NJDOqjQ4VQGkSqWymZ9sTBOR9oJ1JITNaiG6K2PBQ=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.7</title>
       <description>Jarvis now does things for you on screen: it clicks, types and opens apps several steps at once, with a small Jarvis cursor showing where it's working. Talk over Jarvis to interrupt it, keep talking after an answer without saying "Hey Jarvis" again, and confirm sends and deletes with a quick Yes. Press Esc twice to stop everything. A simpler first-time setup.</description>
       <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
