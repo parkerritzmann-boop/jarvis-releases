@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.6</title>
+      <description>Connecting Claude is much faster: Claude gets ready in the background as soon as Jarvis opens, and signing in comes straight back to Jarvis with no code to copy. The microphone is only on while you use Jarvis.</description>
+      <pubDate>Tue, 15 Dec 2026 14:42:00 GMT</pubDate>
+      <sparkle:version>202612152239</sparkle:version>
+      <sparkle:shortVersionString>1.1.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.6.dmg" length="13341323" type="application/octet-stream" sparkle:edSignature="nar1uFsim8w/9kVXwNQ+42lxnrwq54bxCSO8+pfTwq8uO3G2RFe0eY4dp4yfY+yyYnrRTF0WW+uoa7BgfcajDQ=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.5</title>
       <description>A new look: cream and ink, new type, glass. Say "stop" to cut Jarvis off. Simple commands (apps, reminders, timers, music, weather) happen instantly. Jarvis notices when you've finished talking, answers more briefly and keeps one voice. Notes are ready seconds after a call. fn works on every Mac, with right Command or Control for other keyboards. A three-step setup for new users.</description>
       <pubDate>Tue, 15 Dec 2026 12:32:00 GMT</pubDate>
