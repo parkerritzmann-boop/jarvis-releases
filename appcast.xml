@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.11</title>
+      <description>No account or AI needed. Dictation and meeting notes run entirely on your Mac. Notes are now the full transcript with who said what, ready the moment the call ends.</description>
+      <pubDate>Wed, 16 Dec 2026 08:17:00 GMT</pubDate>
+      <sparkle:version>202612161615</sparkle:version>
+      <sparkle:shortVersionString>1.1.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.11.dmg" length="14015036" type="application/octet-stream" sparkle:edSignature="EkEagK5pxCH6kjPz5PpjapcwpzRKddwucm+IPHPKr3HUto4uHWk0uYWvzqmdH1+qG9+5jeFmVPxvTq+gPPP4Cg=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.10</title>
       <description>Jarvis is now dictation and meeting notes. Hold fn to dictate in any app. Notes start by themselves in Zoom and Google Meet, and any other call gets a Record button. Open a note to read everything that was said and search it. A new look, and a fix for meeting notes that captured nothing. The voice assistant is paused while we finish it.</description>
       <pubDate>Wed, 16 Dec 2026 06:05:00 GMT</pubDate>
