@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jarvis: dictation and meeting notes for your Mac</title>
-<meta name="description" content="Jarvis is free dictation and meeting notes for your Mac. Hold fn and it types what you say in any app, even offline. Zoom and Google Meet calls get notes on their own, with a summary, action items and everything that was said.">
+<title>Jarvis: dictation and meeting notes for Mac</title>
+<meta name="description" content="Free dictation and meeting notes for Mac.">
 <meta name="theme-color" content="#ffffeb">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jarvis-ai-psi-inky.vercel.app/">
 <meta property="og:title" content="Jarvis">
-<meta property="og:description" content="Dictation and meeting notes for your Mac. Hold fn and it types what you say. Your calls get notes on their own. Free for Apple silicon Macs.">
+<meta property="og:description" content="Free dictation and meeting notes for Mac.">
 <meta property="og:image" content="https://jarvis-ai-psi-inky.vercel.app/assets/poster.jpg?v=9">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
@@ -186,11 +186,6 @@ ol,ul{padding:0;list-style:none}
   <a class="brand" href="#top" aria-label="Jarvis, back to top">
     <svg class="mark" width="36" height="15" aria-hidden="true"><use href="#jmark"/></svg>Jarvis
   </a>
-  <div class="nav-links">
-    <a href="#features">Features</a>
-    <a href="#models">Models</a>
-    <a href="#install">Install</a>
-  </div>
   <a class="btn btn-sm download" href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg"><svg aria-hidden="true"><use href="#dl"/></svg><span class="dl-label">Download</span></a>
 </nav>
 
@@ -199,10 +194,10 @@ ol,ul{padding:0;list-style:none}
     <rect width="104" height="44" rx="22" fill="#1a1a1a"/>
     <g fill="#ffffeb"><rect class="bar" x="24" y="18" width="5" height="8" rx="2.5"/><rect class="bar" x="33" y="14" width="5" height="16" rx="2.5"/><rect class="bar" x="42" y="10" width="5" height="24" rx="2.5"/><rect class="bar" x="51" y="13" width="5" height="18" rx="2.5"/><rect class="bar" x="60" y="9" width="5" height="26" rx="2.5"/><rect class="bar" x="69" y="15" width="5" height="14" rx="2.5"/><rect class="bar" x="78" y="18" width="5" height="8" rx="2.5"/></g>
   </svg>
-  <h1 class="display">Talk. It types.</h1>
-  <p class="lead">Dictation and meeting notes for your Mac. Hold fn and it types what you say in any app. Your calls get notes on their own.</p>
+  <h1 class="display">Talk instead of typing.</h1>
+  <p class="lead">Dictation and meeting notes for Mac.</p>
   <a class="btn btn-lg download" href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg"><svg aria-hidden="true"><use href="#dl"/></svg><span class="dl-label">Download for Mac</span></a>
-  <p class="meta">Free · Apple silicon (M1 or later) · macOS 14 or later</p>
+  <p class="meta">Free · Apple silicon · macOS 14+</p>
 </header>
 
 <main id="main">
@@ -210,77 +205,54 @@ ol,ul{padding:0;list-style:none}
     <div class="frame">
       <video autoplay muted playsinline loop preload="metadata" src="/assets/demo.mp4?v=9" poster="/assets/poster.jpg?v=9" width="1920" height="1080" tabindex="0" aria-label="Demo of Jarvis: holding fn to dictate an email reply, double-tapping fn for a longer note, notes from a Zoom call, finding a word in what was said, and the Home page. Click to pause or play."></video>
     </div>
-    <p class="meta caption">27 seconds, no sound.</p>
   </section>
 
-  <section class="wrap section" id="features" aria-labelledby="feat-h">
-    <div class="head">
-      <h2 class="display" id="feat-h">Talk instead of typing.</h2>
-    </div>
+  <section class="wrap section" id="features" aria-label="Features">
     <ul class="features">
       <li class="card">
         <div class="vis" aria-hidden="true"><span class="kcap">fn</span><span class="pill"><i style="height:4px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:4px"></i></span></div>
-        <div><h3>Dictation in any app</h3><p>Hold fn, talk and let go. It types where your cursor is, punctuation and all. Double-tap fn to go hands-free. Speech turns into text on your Mac, so it works offline.</p></div>
+        <div><h3>Dictation</h3><p>Hold fn and talk. It types in any app.</p></div>
       </li>
       <li class="card">
-        <div class="vis" aria-hidden="true"><span class="tag"><span class="d"></span>Zoom</span><span class="tag"><span class="d"></span>Google Meet</span><span class="tag">Other calls: Start notes</span></div>
-        <div><h3>Meeting notes</h3><p>Zoom and Google Meet calls get notes on their own. Any other call takes one click. You get a summary, action items and who said what. Audio is never saved.</p></div>
-      </li>
-      <li class="card">
-        <div class="vis" aria-hidden="true"><div class="said"><div class="find"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.6" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><path d="m7.8 7.8 2.8 2.8" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round"/></svg>budget</div><span class="who">Sam</span> One thing on the <mark>budget</mark>: the ads line could grow.</div></div>
-        <div><h3>See what was said</h3><p>Open a note for the full transcript, with who said what and when. Find any word in it.</p></div>
-      </li>
-      <li class="card">
-        <div class="vis" aria-hidden="true"><span class="chip">Sam handles the press list</span><span class="chip">The launch is on Friday</span></div>
-        <div><h3>Memory</h3><p>It remembers what matters from your meetings, like who owns what and what was decided. It stays on your Mac.</p></div>
+        <div class="vis" aria-hidden="true"><span class="tag"><span class="d"></span>Zoom</span><span class="tag"><span class="d"></span>Google Meet</span></div>
+        <div><h3>Meeting notes</h3><p>Zoom and Meet calls are written down for you. Search anything that was said.</p></div>
       </li>
     </ul>
   </section>
 
-  <section class="wrap models" id="models" aria-labelledby="models-h">
-    <div class="head">
-      <p class="eyebrow" id="models-h">Summaries by the AI you already use</p>
-      <ul class="chips">
-        <li class="mchip"><img src="/assets/claude.svg" alt="" width="18" height="18">Claude</li>
-        <li class="mchip"><img src="/assets/openai.svg" alt="" width="18" height="18">ChatGPT</li>
-        <li class="mchip"><img src="/assets/gemini.svg" alt="" width="18" height="18">Gemini</li>
-        <li class="mchip any">or any model with an API key</li>
-      </ul>
-    </div>
-  </section>
 
   <section class="wrap section" id="install" aria-labelledby="install-h">
     <div class="head">
-      <h2 class="display" id="install-h">Set up in a minute.</h2>
+      <h2 class="display" id="install-h">Install</h2>
     </div>
     <ol class="steps">
       <li class="step">
         <span class="n" aria-hidden="true">1</span>
-        <div class="txt"><h3>Open the download</h3><p>Jarvis.dmg, from your Downloads.</p></div>
+        <div class="txt"><h3>Open Jarvis.dmg</h3></div>
       </li>
       <li class="step">
         <span class="n" aria-hidden="true">2</span>
-        <div class="txt"><h3>Drag Jarvis to Applications</h3><p>Into the folder next to it.</p></div>
+        <div class="txt"><h3>Drag it to Applications</h3></div>
       </li>
       <li class="step">
         <span class="n" aria-hidden="true">3</span>
-        <div class="txt"><h3>Open Jarvis</h3><p>It walks you through the rest.</p></div>
+        <div class="txt"><h3>Open Jarvis</h3></div>
       </li>
     </ol>
-    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span>Speech turns into text on your Mac, and audio is never saved. Jarvis only sends what you ask to the AI you pick.</span></p>
+    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span>Everything stays on your Mac. Audio is never saved.</span></p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <div class="cta">
-      <h2 class="display">Try Jarvis.</h2>
+      <h2 class="display">Try it.</h2>
       <a class="btn btn-lg download" href="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/Jarvis.dmg"><svg aria-hidden="true"><use href="#dl"/></svg><span class="dl-label">Download for Mac</span></a>
-      <p class="meta">Signed and notarized by Apple. When Jarvis opens, it walks you through choosing your AI and the three permissions it needs.</p>
+      <p class="meta">Free · Apple silicon · macOS 14+</p>
     </div>
     <div class="foot-bar">
       <a class="brand" href="#top"><svg class="mark" width="32" height="14" aria-hidden="true"><use href="#jmark"/></svg>Jarvis</a>
-      <nav aria-label="Footer"><span>© 2026</span><a href="https://github.com/parkerritzmann-boop/jarvis-releases">GitHub</a></nav>
+      <nav aria-label="Footer"><span>© 2026</span></nav>
     </div>
   </div>
 </footer>
