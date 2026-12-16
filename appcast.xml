@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.12</title>
+      <description>Dictation fixes misheard words, names and punctuation on your Mac with Apple Intelligence, and learns the words you add in Settings. Meetings get AI summaries again when you connect Claude (optional).</description>
+      <pubDate>Wed, 16 Dec 2026 15:46:00 GMT</pubDate>
+      <sparkle:version>202612162343</sparkle:version>
+      <sparkle:shortVersionString>1.1.12</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.12.dmg" length="14059796" type="application/octet-stream" sparkle:edSignature="BIEBkEKVth4SNCIhz4LygYL6a+diZ8zD8rxhcKrxPaj/D5hE2f0smCu62XIPvjRv1rYefZTHQ/NVikHQsOj5BQ=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.11</title>
       <description>No account or AI needed. Dictation and meeting notes run entirely on your Mac. Notes are now the full transcript with who said what, ready the moment the call ends.</description>
       <pubDate>Wed, 16 Dec 2026 08:17:00 GMT</pubDate>
