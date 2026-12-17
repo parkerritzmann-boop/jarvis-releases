@@ -3,6 +3,15 @@
   <channel>
     <title>Jarvis</title>
     <item>
+      <title>Jarvis 1.1.13</title>
+      <description>Jarvis on iPhone: your meetings and Your words now sync between your Mac and iPhone through iCloud (same Apple ID). Text only, audio is never saved.</description>
+      <pubDate>Thu, 17 Dec 2026 15:05:00 GMT</pubDate>
+      <sparkle:version>202612172254</sparkle:version>
+      <sparkle:shortVersionString>1.1.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://raw.githubusercontent.com/parkerritzmann-boop/jarvis-releases/main/releases/Jarvis-1.1.13.dmg" length="14073125" type="application/octet-stream" sparkle:edSignature="lu4m0aNIUNLsT21uv2SNB+fGENEipQAQLd0gHgViFR+UjwV5qIh9IJ+qmNvSOcofFVkFHo8dEbPDWlHmXDYaBQ=="/>
+    </item>
+    <item>
       <title>Jarvis 1.1.12</title>
       <description>Dictation fixes misheard words, names and punctuation on your Mac with Apple Intelligence, and learns the words you add in Settings. Meetings get AI summaries again when you connect Claude (optional).</description>
       <pubDate>Wed, 16 Dec 2026 15:46:00 GMT</pubDate>
