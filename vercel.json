@@ -8,6 +8,29 @@
           "value": "public, max-age=60"
         }
       ]
+    },
+    {
+      "source": "/n(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/n/:id",
+      "destination": "/n.html"
+    },
+    {
+      "source": "/n",
+      "destination": "/n.html"
     }
   ]
 }

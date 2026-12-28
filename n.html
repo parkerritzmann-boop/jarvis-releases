@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Notes · Jarvis</title>
+<link rel="preload" href="/assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'EB Garamond';src:url('/assets/fonts/ebgaramond.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Figtree';src:url('/assets/fonts/figtree.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--cream:#ffffeb;--ink:#1a1a1a;--ink2:#3d3d38;--fog:#77776f;--line:rgba(26,26,26,.1);--lav:#b9a6f5;--lav-soft:#ece6fd;--deep:#6b4fd8}
+@media (prefers-color-scheme:dark){:root{--cream:#161614;--ink:#f4f2e6;--ink2:#d8d6ca;--fog:#a19e92;--line:rgba(244,242,230,.12);--lav-soft:#2e2843;--deep:#b7a5f7}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 'Figtree',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:56px 22px 80px}
+h1{font:400 40px/1.1 'EB Garamond',Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--fog);font-size:15px;margin:0 0 28px}
+h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fog);margin:34px 0 10px}
+.summary{font-size:19px;line-height:1.55;color:var(--ink);margin:0}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding-left:20px;margin:0 0 10px;color:var(--ink2)}
+li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lav)}
+li .who{color:var(--fog)}
+.body{white-space:pre-wrap;color:var(--ink2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 0}
+button{font:600 15px 'Figtree',sans-serif;color:#1a1a1a;background:var(--lav);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button:active{transform:scale(.98)}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fog);padding:12px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}
+details[open] summary::after{content:" –"}
+input{width:100%;font:16px 'Figtree',sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:4px 0 16px;outline:none}
+input:focus{border-color:var(--deep)}
+.line{margin:0 0 14px}
+.line .t{font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}
+.line .n{font-size:13px;font-weight:600;color:var(--deep);margin-right:8px}
+.line p{margin:2px 0 0;color:var(--ink)}
+mark{background:var(--lav-soft);color:inherit;border-radius:3px;padding:0 2px}
+.state{text-align:center;padding:120px 0 0;color:var(--fog)}
+.state h1{font-size:30px;color:var(--ink)}
+footer{margin-top:60px;font-size:14px;color:var(--fog)}
+footer a{color:var(--deep);text-decoration:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:15px;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"><div class="state">Opening…</div></main>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const B64 = s => {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+};
+
+// Shared with tools/share-test.mjs: key + blob (nonce 12 | ciphertext | tag 16) -> payload object.
+async function openBlob(keyBytes, blob) {
+  const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, key, blob.slice(12));
+  const stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const text = await new Response(stream).text();
+  return JSON.parse(text);
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = document.getElementById('app');
+
+function state(title, text) {
+  app.innerHTML = `<div class="state"><h1>${esc(title)}</h1><p>${esc(text)}</p></div>`;
+}
+
+function clock(t) { t = Math.max(0, Math.floor(t || 0)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }
+
+function duration(s) {
+  const m = Math.round((s || 0) / 60);
+  if (m < 1) return 'under a minute';
+  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+}
+
+function plain(n) {
+  const out = [n.title, ''];
+  if (n.kind === 'note') return out.concat([n.text || '']).join('\n');
+  if (n.summary) out.push(n.summary, '');
+  const list = (h, a) => { if (a && a.length) { out.push(h); a.forEach(x => out.push('• ' + x)); out.push(''); } };
+  list('Key points', n.takeaways);
+  list('Decisions', n.decisions);
+  list('Next steps', (n.actions || []).map(a => a.text + (a.owner ? ` (${a.owner})` : '')));
+  if ((n.segments || []).length) {
+    out.push('Transcript');
+    n.segments.forEach(s => out.push(`[${clock(s.t)}] ${name(n, s.who)}: ${s.text}`));
+  }
+  return out.join('\n').trim();
+}
+
+function name(n, who) {
+  const s = (n.speakers || []).find(x => x.id === who);
+  return (s && s.name) || who || '';
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+function render(n) {
+  document.title = (n.title || 'Notes') + ' · Jarvis';
+  const when = n.start ? new Date(n.start * 1000) : null;
+  const people = (n.speakers || []).length;
+  const meta = [
+    when ? when.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ', ' +
+           when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '',
+    n.kind === 'meeting' && n.seconds ? duration(n.seconds) : '',
+    n.where || '',
+    n.kind === 'meeting' && people > 1 ? `${people} people` : '',
+    n.from ? `shared by ${n.from}` : '',
+  ].filter(Boolean).join(' · ');
+
+  let h = `<h1>${esc(n.title || 'Notes')}</h1>`;
+  if (meta) h += `<p class="meta">${esc(meta)}</p>`;
+  if (n.kind === 'note') {
+    h += `<div class="body">${esc(n.text)}</div>`;
+  } else {
+    if (n.summary) h += `<p class="summary">${esc(n.summary)}</p>`;
+    const list = (title, items) => items && items.length
+      ? `<h2>${title}</h2><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+    h += list('Key points', (n.takeaways || []).map(esc));
+    h += list('Decisions', (n.decisions || []).map(esc));
+    h += list('Next steps', (n.actions || []).map(a => esc(a.text) + (a.owner ? ` <span class="who">— ${esc(a.owner)}</span>` : '')));
+    const segs = n.segments || [];
+    if (segs.length) {
+      const open = !n.summary && !(n.takeaways || []).length ? ' open' : '';
+      h += `<details id="tr"${open}><summary>Transcript · ${duration(n.seconds || (segs[segs.length - 1].t || 0))}</summary>
+        <input id="q" type="search" placeholder="Search the transcript" autocomplete="off">
+        <div id="lines"></div></details>`;
+    }
+  }
+  h += `<div class="bar"><button id="copy">Copy notes</button></div>`;
+  h += `<footer>Made with <a href="/">Jarvis</a></footer>`;
+  app.innerHTML = h;
+
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(plain(n)); toast('Copied'); } catch { toast('Couldn’t copy'); }
+  };
+  const lines = document.getElementById('lines');
+  if (lines) {
+    const draw = q => {
+      const needle = q.trim().toLowerCase();
+      const rx = needle ? new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
+      lines.innerHTML = (n.segments || [])
+        .filter(s => !needle || (s.text || '').toLowerCase().includes(needle) || name(n, s.who).toLowerCase().includes(needle))
+        .map(s => `<div class="line"><span class="n">${esc(name(n, s.who))}</span><span class="t">${clock(s.t)}</span>
+          <p>${rx ? esc(s.text).replace(rx, m => `<mark>${m}</mark>`) : esc(s.text)}</p></div>`).join('')
+        || '<p class="meta">Nothing matches.</p>';
+    };
+    draw('');
+    document.getElementById('q').addEventListener('input', e => draw(e.target.value));
+  }
+}
+
+(async () => {
+  const hash = location.hash.slice(1);
+  const id = (location.pathname.match(/^\/n\/([A-Za-z0-9]{10})\/?$/) || [])[1];
+  if (!hash) return state('This link is incomplete', 'Ask for the whole link: the part after # opens the notes.');
+  try {
+    let keyText = hash, blob;
+    if (id) {
+      const r = await fetch(`/api/notes?id=${id}`);
+      if (r.status === 404) return state('These notes were deleted', 'Ask whoever sent them for a new link.');
+      if (!r.ok) throw new Error('fetch ' + r.status);
+      blob = new Uint8Array(await r.arrayBuffer());
+    } else {
+      const dot = hash.indexOf('.');
+      if (dot < 0) return state('This link is incomplete', 'Ask for the whole link.');
+      keyText = hash.slice(0, dot);
+      blob = B64(hash.slice(dot + 1));
+    }
+    render(await openBlob(B64(keyText), blob));
+  } catch (e) {
+    state('Couldn’t open these notes', 'The link may be cut off. Ask for it again.');
+  }
+})();
+</script>
+</body>
+</html>
