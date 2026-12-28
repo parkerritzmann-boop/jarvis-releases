@@ -29,6 +29,10 @@
       "destination": "/n.html"
     },
     {
+      "source": "/n/",
+      "destination": "/n.html"
+    },
+    {
       "source": "/n",
       "destination": "/n.html"
     }

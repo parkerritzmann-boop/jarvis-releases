@@ -30,7 +30,7 @@ export function OPTIONS() {
 export async function POST(request) {
   const declared = Number(request.headers.get('content-length') || 0);
   if (declared > MAX) return json({ error: 'Too large' }, 413);
-  const body = new Uint8Array(await request.arrayBuffer());
+  const body = Buffer.from(await request.arrayBuffer());   // @vercel/blob's put takes a Buffer, not a bare Uint8Array
   if (body.length < 29) return json({ error: 'Empty' }, 400);          // nonce 12 + tag 16 + at least 1 byte
   if (body.length > MAX) return json({ error: 'Too large' }, 413);
   for (let i = 0; i < 3; i++) {
